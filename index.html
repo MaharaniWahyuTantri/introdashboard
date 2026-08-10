@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cover & Informasi Dashboard PHT PT X</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      width: 1366px;
+      height: 768px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #064e3b 0%, #022c22 100%);
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 32px 40px;
+    }
+
+    /* HEADER SECTION */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      padding-bottom: 20px;
+    }
+
+    .brand-title {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-title span {
+      background: #10b981;
+      color: #022c22;
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #a7f3d0;
+      margin-top: 4px;
+      font-weight: 400;
+    }
+
+    .badge-pt {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 8px 18px;
+      border-radius: 30px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 13px;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    /* MAIN CONTENT LAYOUT */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 28px;
+      height: 570px;
+      margin-top: 20px;
+    }
+
+    /* LEFT COLUMN - ABOUT & PURPOSE */
+    .left-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #34d399;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      line-height: 1.6;
+      color: #cbd5e1;
+    }
+
+    .purpose-list {
+      list-style: none;
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .purpose-list li {
+      font-size: 12px;
+      line-height: 1.5;
+      color: #e2e8f0;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .purpose-list li::before {
+      content: "✓";
+      background: #10b981;
+      color: #022c22;
+      font-weight: bold;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* RIGHT COLUMN - PEST DEFINITIONS */
+    .right-col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pest-section-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #34d399;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .pest-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .pest-card {
+      background: rgba(15, 23, 42, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-left: 5px solid #10b981;
+      border-radius: 12px;
+      padding: 18px 20px;
+      transition: all 0.3s ease;
+    }
+
+    .pest-card.top-borer {
+      border-left-color: #ef4444;
+    }
+
+    .pest-card.scale-insect {
+      border-left-color: #f59e0b;
+    }
+
+    .pest-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .pest-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .pest-latin {
+      font-size: 12px;
+      font-style: italic;
+      color: #94a3b8;
+    }
+
+    .pest-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    .bg-stem { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+    .bg-top { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+    .bg-scale { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+
+    .pest-body {
+      font-size: 12px;
+      line-height: 1.55;
+      color: #cbd5e1;
+    }
+
+    .pest-impact {
+      margin-top: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #a7f3d0;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 4px 10px;
+      border-radius: 6px;
+      display: inline-block;
+    }
+
+    /* FOOTER / NAV HINT */
+    .footer-hint {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 14px;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    .nav-instruction {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #34d399;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div>
+      <h1 class="brand-title">DASHBOARD PHT<span>PT. X</span></h1>
+      <p class="subtitle">Sistem Informasi Analisis Spasial, Temporal & Co-occurrence Hama Tebu</p>
+    </div>
+    <div class="badge-pt">
+       Analisis Serangan Hama Tebu
+    </div>
+  </header>
+
+  <!-- CONTENT GRID -->
+  <div class="content-grid">
+    
+    <!-- LEFT COLUMN -->
+    <div class="left-col">
+      <!-- ABOUT PT X -->
+      <div class="card">
+        <div class="card-title">Tentang PT. X</div>
+        <p class="text-body">
+          Sebagai pionir industri gula di Lampung dan industri gula pertama dari perkebunan tebu di luar Pulau Jawa, <strong>PT. X</strong> berkomitmen pada penguasaan teknologi budidaya tebu presisi, pengelolaan lahan yang ramah lingkungan dan berkelanjutan, serta pelaksanaan tanggung jawab sosial (CSR) demi keberlangsungan produksi gula yang optimal.
+        </p>
+      </div>
+
+      <!-- DASHBOARD PURPOSE -->
+      <div class="card" style="flex: 1;">
+        <div class="card-title">Tujuan Dashboard</div>
+        <p class="card-desc">Dashboard ini dirancang sebagai alat bantu pengambilan keputusan strategis & operasional:</p>
+        <ul class="purpose-list">
+          <li><strong>Monitoring Real-time:</strong> Memantau tingkat kerentanan & dinamika intensitas serangan hama secara berkala.</li>
+          <li><strong>Pemetaan Hotspot Spasial:</strong> Mengidentifikasi kawasan & divisi kritis yang membutuhkan prioritas penanganan.</li>
+          <li><strong>Evaluasi Agen Hayati:</strong> Mengukur efektivitas intervensi pengoperasian musuh alami (cecopet, telenomus, dsb).</li>
+          <li><strong>Dukungan Keputusan:</strong> Menyediakan wawasan komprehensif bagi Tim Operasional, Peneliti, hingga Eksekutif.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN (PESTS DEFINITION) -->
+    <div class="right-col card">
+      <div class="pest-section-title">🐛 Jenis Hama Utama & Identifikasi Risiko</div>
+      
+      <div class="pest-grid">
+        <!-- STEM BORER -->
+        <div class="pest-card">
+          <div class="pest-header">
+            <div>
+              <span class="pest-name">Penggerek Batang (Stem Borer)</span>
+              <span class="pest-latin">— Chilo auricilius / Chilo sacchariphagus</span>
+            </div>
+            <span class="pest-badge bg-stem">Hama Utama</span>
+          </div>
+          <p class="pest-body">
+            Hama berupa ulat yang mengorek dan masuk ke dalam ruas batang tebu. Menyebabkan lorong gerogokan di dalam batang tebu sehingga mengganggu aliran nutrisi dan memicu pembusukan batang.
+          </p>
+          <div class="pest-impact">⚠️ Dampak: Penurunan bobot tebu & penurunan kadar rendemen gula secara drastis.</div>
+        </div>
+
+        <!-- TOP BORER -->
+        <div class="pest-card top-borer">
+          <div class="pest-header">
+            <div>
+              <span class="pest-name">Penggerek Pucuk (Top Borer)</span>
+              <span class="pest-latin">— Scirpophaga excerptalis</span>
+            </div>
+            <span class="pest-badge bg-top">Kritis Musim Muda</span>
+          </div>
+          <p class="pest-body">
+            Menyerang titik tumbuh tebu (pucuk daun muda). Larva merusak titik tumbuh yang mengakibatkan gejala "mati pucuk" (dead heart) dan pertumbuhan tunas samping (mati cabang/tunas kipas).
+          </p>
+          <div class="pest-impact">⚠️ Dampak: Pertumbuhan tebu terhenti (stunting) & mati bibit pada fase awal.</div>
+        </div>
+
+        <!-- SCALE INSECT -->
+        <div class="pest-card scale-insect">
+          <div class="pest-header">
+            <div>
+              <span class="pest-name">Kutu Perisai (Scale Insect)</span>
+              <span class="pest-latin">— Aulacaspis tegalensis</span>
+            </div>
+            <span class="pest-badge bg-scale">Hama Sekunder/Persisten</span>
+          </div>
+          <p class="pest-body">
+            Hama serangga kecil berpelindung yang mengisap cairan batang tebu di balik pelepah daun. Koloni kutu yang padat menghambat proses fotosintesis dan membuat tebu menjadi kurus dan kering.
+          </p>
+          <div class="pest-impact">⚠️ Dampak: Batang tebu menjadi kusam, kadar nira menyusut, dan batang mudah patah.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer-hint">
+    <div>Sistem Informasi Pengendalian Hama Terpadu (PHT) © PT. X</div>
+    <div class="nav-instruction">
+      <span>Gunakan menu navigasi di atas untuk membuka Halaman Analisis ➔</span>
+    </div>
+  </footer>
+
+</body>
+</html>
